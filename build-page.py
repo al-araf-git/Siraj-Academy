@@ -2,6 +2,7 @@
 """Writes index.html. Edit the names, batches or text here, then run: npm run build"""
 from pathlib import Path
 
+SITE = "https://siraj-academy-coral.vercel.app"  # change this if the site moves to its own domain
 PHONE, TEL, WA = "01713-003141", "+8801713003141", "8801713003141"
 FB, IG = "https://www.facebook.com/sirajacademy89", "https://www.instagram.com/siraj_academy_issb"
 MAP = "https://www.google.com/maps/search/?api=1&query=Siraj+Academy+West+Tejturi+Bazar+Farmgate+Dhaka"
@@ -49,7 +50,9 @@ page = f'''<!doctype html>
 <meta property="og:title" content="Siraj Academy, the first defence academy of Bangladesh">
 <meta property="og:description" content="ISSB, preliminary written and viva preparation in Farmgate, Dhaka, since 1989.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/img/share.jpg">
+<meta property="og:url" content="{SITE}/">
+<meta property="og:image" content="{SITE}/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/logo.png">
 <link rel="preload" href="assets/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/field-group.webp" as="image">
