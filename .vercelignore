@@ -1,0 +1,7 @@
+node_modules
+build-page.py
+src
+README.md
+package.json
+package-lock.json
+.claude

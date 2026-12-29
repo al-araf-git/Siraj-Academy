@@ -1,0 +1,125 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../assets/js/main.js";
+
+@font-face{font-family:"Sofia Sans Extra Condensed";src:url(../fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:"Sofia Sans";src:url(../fonts/sofia-sans-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:"Anek Bangla";src:url(../fonts/anek-bangla-bengali-wght-normal.woff2) format("woff2");font-weight:100 800;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC}
+
+@theme{
+  --font-display:"Sofia Sans Extra Condensed","Arial Narrow",sans-serif;
+  --font-sans:"Sofia Sans","Anek Bangla",system-ui,sans-serif;
+  /* Olive from the academy's cover, plaster from the logo disc, yellow from the trophy */
+  --color-olive:#2c3122;
+  --color-olive-deep:#20241a;
+  --color-moss:#59614a;
+  --color-plaster:#d9d8cf;
+  --color-paper:#f3f4ef;
+  --color-ink:#1d2116;
+  --color-trophy:#f2b824;
+  --color-card:#12784a;
+  --color-army:#b3262e;
+  --color-navy:#1f2f78;
+  --color-air:#3b82c4;
+  --ease-out:cubic-bezier(.2,.75,.2,1);
+}
+
+@layer base{
+  html{scroll-behavior:smooth;scroll-padding-top:3.5rem;-webkit-text-size-adjust:100%}
+  @media (width>=64rem){html{scroll-padding-top:4.5rem}}
+  body{overflow-x:clip}
+  h1,h2,h3{font-family:var(--font-display);font-weight:800;line-height:.92;letter-spacing:-.005em;text-wrap:balance}
+  :focus-visible{outline:3px solid var(--color-trophy);outline-offset:3px}
+  ::selection{background:var(--color-trophy);color:var(--color-ink)}
+  button,label,select{cursor:pointer}
+  a,button,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+}
+
+@utility wrap{margin-inline:auto;max-width:92rem;padding-inline:clamp(1.25rem,4vw,4rem)}
+@utility bleed{margin-inline:calc(-1*clamp(1.25rem,4vw,4rem));padding-inline:clamp(1.25rem,4vw,4rem)}
+@utility h-section{font-size:clamp(2.75rem,6.6vw,6.5rem)}
+@utility btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.6rem 1.5rem;font-weight:700;font-size:1.125rem;line-height:1.2;transition:background-color .2s,color .2s}
+@utility link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em;&:hover{text-decoration-thickness:3px}}
+
+/* ---------- Hero: the hazy picture comes into focus through the logo's ring ---------- */
+@property --lx{syntax:"<percentage>";inherits:true;initial-value:50%}
+@property --ly{syntax:"<percentage>";inherits:true;initial-value:50%}
+@property --lr{syntax:"<length>";inherits:true;initial-value:3000px}
+.focus{--lx:50%;--ly:50%;--lr:3000px;--lens:clamp(74px,10vw,150px);position:relative;overflow:hidden;isolation:isolate}
+.focus img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 47%}
+@media (width<40rem){.focus img{object-position:50% 62%}}
+.focus-sharp{position:absolute;inset:0;mask-image:radial-gradient(circle var(--lr) at var(--lx) var(--ly),#000 calc(100% - 1px),transparent)}
+.focus-ring{position:absolute;left:var(--lx);top:var(--ly);width:calc(var(--lr)*2);height:calc(var(--lr)*2);translate:-50% -50%;opacity:0;color:#fff}
+@media (prefers-reduced-motion:no-preference){
+  .focus{animation:sweep 4.6s both}
+  .focus-ring{animation:ring 4.6s both}
+}
+@keyframes sweep{
+  0%{--lx:-12%;--ly:46%;--lr:var(--lens);animation-timing-function:cubic-bezier(.3,.6,.4,1)}
+  26%{--lx:24%;--ly:50%;--lr:var(--lens);animation-timing-function:cubic-bezier(.6,0,.3,1)}
+  50%{--lx:73%;--ly:43%;--lr:var(--lens);animation-timing-function:cubic-bezier(.6,0,.3,1)}
+  70%{--lx:50%;--ly:50%;--lr:var(--lens);animation-timing-function:cubic-bezier(.7,0,.6,1)}
+  100%{--lx:50%;--ly:50%;--lr:max(75vw,60vh)}
+}
+@keyframes ring{0%,76%{opacity:1}96%,100%{opacity:0}}
+
+/* ---------- PPDT ---------- */
+.ppdt-pic{transition:opacity .5s}
+.ppdt[data-state="idle"] .ppdt-pic{opacity:.28}
+.ppdt[data-state="write"] .ppdt-pic{opacity:0}
+.ppdt-real{clip-path:circle(0 at 50% 50%)}
+.ppdt[data-state="done"] .ppdt-real{clip-path:circle(75% at 50% 50%);transition:clip-path 1.3s cubic-bezier(.6,0,.2,1)}
+.ppdt [data-on]{display:none}
+/* On a phone the empty frame makes room for writing */
+@media (width<40rem){.ppdt[data-state="write"] .ppdt-frame{display:none}}
+.ppdt[data-state="idle"] [data-on~="idle"],.ppdt[data-state="look"] [data-on~="look"],.ppdt[data-state="write"] [data-on~="write"],.ppdt[data-state="done"] [data-on~="done"]{display:block}
+/* Short screens: keep the picture, the timer and the button in view together */
+@media (width<40rem){.ppdt-frame{width:100%;max-height:calc(100svh - 25rem);min-height:11rem}}
+@media (width>=40rem) and (height<30rem){
+  .ppdt-frame{min-height:calc(100svh - 3.5rem)}
+  .ppdt h3{margin-top:.6rem;font-size:1.9rem}
+  .ppdt .btn{margin-top:.8rem}
+  .ppdt textarea{height:7rem}
+}
+.dial circle{transform:rotate(-90deg);transform-origin:center;stroke-dasharray:100;transition:stroke-dashoffset 1s linear}
+
+/* ---------- The day ---------- */
+.day{background-color:var(--sky,#dfe4e2)}
+.day-clock{font-variant-numeric:tabular-nums}
+
+/* Photos drift slightly inside their frames as they pass */
+.drift{position:relative;overflow:hidden}
+.drift img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .drift img{animation:drift linear both;animation-timeline:view()}
+  }
+}
+@keyframes drift{from{transform:scale(1.14) translateY(-4%)}to{transform:scale(1.14) translateY(4%)}}
+
+/* ---------- Selected: a flipbook ---------- */
+.flip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+.flip img.is-on{visibility:visible}
+.pick{transition:color .15s,padding-left .35s var(--ease-out)}
+.pick[aria-pressed="true"]{padding-left:1.1rem;color:var(--color-ink)}
+.pick::before{content:"";position:absolute;left:0;top:14%;bottom:14%;width:.4rem;background:var(--force);transform:scaleY(0);transition:transform .35s var(--ease-out)}
+.pick[aria-pressed="true"]::before{transform:none}
+
+/* ---------- Timetable ---------- */
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.opt{position:relative;display:flex;align-items:center;justify-content:center;min-height:3rem;padding:.4rem .5rem;line-height:1.25;border:1.5px solid var(--color-moss);font-weight:600;text-align:center;transition:background-color .2s,color .2s}
+@media (hover:hover){.opt:hover{background:var(--color-plaster)}}
+.opt:has(:checked){background:var(--color-olive);border-color:var(--color-olive);color:#fff}
+.opt:has(:focus-visible){outline:3px solid var(--color-trophy);outline-offset:2px}
+.week{--h:1.4rem;height:calc(var(--h)*13);background-image:linear-gradient(rgb(255 255 255/.13) 1px,transparent 1px);background-size:100% var(--h)}
+.slot{position:absolute;left:3px;right:3px;top:calc(var(--h)*var(--a));height:calc(var(--h)*var(--n) - 2px);padding:.3rem .4rem;font-weight:700;line-height:1.1;overflow:hidden;font-size:clamp(.72rem,1vw,.95rem)}
+@media (width>=40rem){.week{--h:clamp(2.1rem,5vh,2.9rem)}}
+@media (prefers-reduced-motion:no-preference){
+  .slot.is-new{animation:slot .5s var(--ease-out) both;animation-delay:calc(var(--i)*70ms)}
+}
+@keyframes slot{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,::before,::after{transition-duration:.01ms!important}
+}
